@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Панель редактора · Свет Адвента · Сегежа</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root{--night:#0a1120;--gold:#e3b04b;--gold-deep:#c9962e;--cream:#fdf9f0;--paper:#fffdf8;--ink:#22293a;--soft:#5a6478;--line:#e8dfc9;--ok:#2e7d4f;--err:#b3402e;
+--serif:Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.6}
+header{background:var(--night);color:var(--cream);padding:16px 26px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-family:var(--serif);font-weight:400;font-size:1.25rem}
+header .sub{color:#93a3bd;font-size:.8rem}
+header .sp{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:9px 18px;font-size:.88rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all .2s;font-family:var(--sans)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#241a05}
+.btn-gold:hover{filter:brightness(1.07)}
+.btn-line{border-color:rgba(227,176,75,.5);color:var(--gold);background:transparent}
+.btn-line:hover{background:rgba(227,176,75,.12)}
+.btn-dim{border-color:#d8cfba;color:var(--soft);background:var(--paper)}
+.btn-dim:hover{border-color:var(--gold)}
+.btn-danger{border-color:#e4b6ae;color:var(--err);background:#fff}
+.btn-danger:hover{background:#fdf0ee}
+.layout{display:grid;grid-template-columns:minmax(380px,560px) 1fr;height:calc(100vh - 66px)}
+@media(max-width:980px){.layout{grid-template-columns:1fr;height:auto}.preview-pane{min-height:70vh}}
+.editor{overflow-y:auto;border-right:1px solid var(--line);background:var(--paper)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:5}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:.8rem;cursor:pointer;color:var(--soft);transition:all .2s}
+.tab.on{background:var(--night);color:var(--gold);border-color:var(--night)}
+.fields{padding:20px 22px 60px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.field .hint{font-size:.74rem;color:#9a8f77;margin-top:4px}
+.field input[type=text],.field input[type=password],.field input[type=datetime-local],.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.92rem;font-family:var(--sans);background:#fff;color:var(--ink);transition:border-color .2s}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+.field textarea{min-height:84px;resize:vertical}
+.list-row{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff;position:relative}
+.list-row input,.list-row textarea{width:100%;border:1px solid #eee5d2;border-radius:8px;padding:7px 9px;font-size:.85rem;margin-bottom:6px;font-family:var(--sans)}
+.list-row textarea{min-height:52px;resize:vertical}
+.list-row .rm{position:absolute;top:8px;right:8px;border:none;background:none;color:var(--err);cursor:pointer;font-size:1rem;line-height:1}
+.list-add{border:1px dashed var(--gold);background:none;color:var(--gold-deep);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:.84rem;font-weight:600}
+.note{border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px 16px;font-size:.85rem;color:var(--soft);margin-bottom:18px}
+.note b{color:var(--ink)}
+.note ol{padding-left:20px;margin-top:8px}
+.note li{margin-bottom:6px}
+.note code{background:#f4eddc;border-radius:5px;padding:1px 6px;font-size:.8rem}
+.preview-pane{display:flex;flex-direction:column;background:var(--night)}
+.preview-bar{display:flex;align-items:center;gap:10px;padding:10px 16px;color:#93a3bd;font-size:.8rem;border-bottom:1px solid rgba(227,176,75,.2)}
+.preview-bar .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.preview-bar iframe{flex:1}
+iframe{flex:1;border:none;width:100%;height:100%;background:var(--night)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--night);color:var(--gold);padding:12px 24px;border-radius:999px;font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .35s;z-index:99;border:1px solid rgba(227,176,75,.4)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.gate{position:fixed;inset:0;background:var(--night);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-card{max-width:420px;width:100%;background:var(--paper);border-radius:20px;padding:36px;text-align:center;border:1px solid rgba(227,176,75,.4)}
+.gate-card h2{font-family:var(--serif);font-weight:400;margin:14px 0 6px}
+.gate-card p{font-size:.86rem;color:var(--soft);margin-bottom:18px}
+.gate-card input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:1rem;text-align:center;margin-bottom:12px}
+.gate-card .err{color:var(--err);font-size:.82rem;min-height:1.2em;margin-bottom:8px}
+.gate-card .small{font-size:.72rem;color:#9a8f77;margin-top:14px}
+.dirty{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-left:6px;vertical-align:middle}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <svg width="34" height="40" viewBox="0 0 22 26" fill="none"><path d="M11 1c2.6 3.1 4 5.2 4 7a4 4 0 1 1-8 0c0-1.8 1.4-3.9 4-7z" fill="#e3b04b"/><rect x="8" y="13" width="6" height="11" rx="2" fill="#f3d9a4"/><rect x="5" y="24" width="12" height="2" rx="1" fill="#c9962e"/></svg>
+    <h2>Панель редактора прихода</h2>
+    <p>Введите пароль редактора, чтобы изменять тексты, даты и расписание лендинга.</p>
+    <input type="password" id="gate-pass" placeholder="Пароль" autocomplete="current-password">
+    <div class="err" id="gate-err"></div>
+    <button class="btn btn-gold" id="gate-btn" style="width:100%">Войти</button>
+    <div class="small">Пароль по умолчанию: <b>advent2026</b> — смените его во вкладке «Публикация». Панель работает без сервера: пароль защищает от случайных глаз, а публикация изменений — только через ваш GitHub.</div>
+  </div>
+</div>
+
+<header>
+  <svg width="20" height="24" viewBox="0 0 22 26" fill="none"><path d="M11 1c2.6 3.1 4 5.2 4 7a4 4 0 1 1-8 0c0-1.8 1.4-3.9 4-7z" fill="#e3b04b"/><rect x="8" y="13" width="6" height="11" rx="2" fill="#f3d9a4"/></svg>
+  <div>
+    <h1>Свет Адвента · редактор<span class="dirty" id="dirty" style="display:none" title="Есть несохранённые правки"></span></h1>
+    <div class="sub">Черновик хранится в этом браузере. Чтобы изменения увидели все — скачайте content.js и загрузите его на GitHub.</div>
+  </div>
+  <div class="sp">
+    <button class="btn btn-line" id="btn-preview">Обновить предпросмотр</button>
+    <button class="btn btn-gold" id="btn-save">Сохранить черновик</button>
+    <button class="btn btn-gold" id="btn-export">⬇ Скачать content.js</button>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="editor">
+    <div class="tabs" id="tabs"></div>
+    <div class="fields" id="fields"></div>
+  </div>
+  <div class="preview-pane">
+    <div class="preview-bar"><span class="dot"></span>Живой предпросмотр лендинга (с учётом черновика)<span style="margin-left:auto">index.html</span></div>
+    <iframe id="pv" src="index.html" title="Предпросмотр лендинга"></iframe>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="content.js"></script>
+<script>
+(function(){
+"use strict";
+var LS_KEY="advent-content-v1", PASS_KEY="advent-admin-pass", DEFAULT_PASS="advent2026";
+function $(id){return document.getElementById(id);}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2400);}
+function deepMerge(t,s){for(var k in s){if(s[k]&&typeof s[k]==="object"&&!Array.isArray(s[k])){t[k]=deepMerge(t[k]||{},s[k]);}else{t[k]=s[k];}}return t;}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function get(o,path){return path.split(".").reduce(function(a,k){return a&&a[k];},o);}
+function set(o,path,v){var ks=path.split("."),last=ks.pop();var t=ks.reduce(function(a,k){return a[k]=a[k]||{};},o);t[last]=v;}
+
+/* ---------- gate ---------- */
+var pass=localStorage.getItem(PASS_KEY)||DEFAULT_PASS;
+function tryEnter(){
+  if($("gate-pass").value===pass){$("gate").style.display="none";sessionStorage.setItem("advent-admin","1");init();}
+  else{$("gate-err").textContent="Неверный пароль";$("gate-pass").value="";}
+}
+$("gate-btn").addEventListener("click",tryEnter);
+$("gate-pass").addEventListener("keydown",function(e){if(e.key==="Enter")tryEnter();});
+if(sessionStorage.getItem("advent-admin")==="1"){$("gate").style.display="none";document.addEventListener("DOMContentLoaded",init);}
+
+/* ---------- state ---------- */
+var defaults=window.ADVENT_CONTENT, schema=window.ADVENT_SCHEMA, state, dirty=false;
+function markDirty(){dirty=true;$("dirty").style.display="inline-block";}
+function init(){
+  if(!defaults||!schema){
+    $("fields").innerHTML='<div class="note"><b>Не удалось загрузить content.js.</b><br>Откройте панель через опубликованный сайт или локальный сервер (не как файл с диска).</div>';
+    return;
+  }
+  state=clone(defaults);
+  try{var ov=JSON.parse(localStorage.getItem(LS_KEY)||"null");if(ov)state=deepMerge(state,ov);}catch(e){}
+  renderTabs();renderTab(0);
+}
+if(sessionStorage.getItem("advent-admin")==="1"&&document.readyState!=="loading")init();
+
+/* ---------- tabs & fields ---------- */
+var curTab=0;
+function renderTabs(){
+  var html=schema.map(function(t,i){return '<button class="tab'+(i===curTab?" on":"")+'" data-i="'+i+'">'+t.tab+'</button>';}).join("");
+  html+='<button class="tab'+(curTab===schema.length?" on":"")+'" data-i="'+schema.length+'">Публикация</button>';
+  $("tabs").innerHTML=html;
+  $("tabs").querySelectorAll(".tab").forEach(function(b){b.addEventListener("click",function(){renderTab(+b.getAttribute("data-i"));});});
+}
+function renderTab(i){
+  curTab=i;renderTabs();
+  var box=$("fields");
+  if(i===schema.length){box.innerHTML=pubHtml();bindPub();return;}
+  var t=schema[i];
+  box.innerHTML='<div class="note">Правки сразу попадают в <b>черновик этого браузера</b> (кнопка «Сохранить черновик»). Предпросмотр справа показывает, как это увидят гости.</div>'+
+    t.fields.map(function(f){return fieldHtml(f);}).join("");
+  t.fields.forEach(function(f){bindField(f);});
+}
+function fieldHtml(f){
+  var v=get(state,f.k);
+  var hint=f.hint?'<div class="hint">'+f.hint+'</div>':"";
+  if(f.t==="text")return '<div class="field"><label>'+f.label+'</label><input type="text" data-k="'+f.k+'" value="'+escAttr(v||"")+'">'+hint+'</div>';
+  if(f.t==="area")return '<div class="field"><label>'+f.label+'</label><textarea data-k="'+f.k+'">'+esc(v||"")+'</textarea>'+hint+'</div>';
+  if(f.t==="dt")return '<div class="field"><label>'+f.label+'</label><input type="datetime-local" data-k="'+f.k+'" value="'+toLocal(v)+'"><div class="hint">Время московское (UTC+3). Пример: 20.12.2026, 11:00</div></div>';
+  if(f.t.indexOf("list-")===0)return '<div class="field"><label>'+f.label+'</label><div data-list="'+f.k+'" data-type="'+f.t+'"></div><button class="list-add" data-add="'+f.k+'" data-type="'+f.t+'">+ Добавить строку</button>'+hint+'</div>';
+  return "";
+}
+var LIST_COLS={
+  "list-events":[["day","День (20)"],["month","Месяц · день недели (дек · вс)"],["title","Название"],["time","Время (можно пусто)"],["note","Примечание"]],
+  "list-people":[["name","Имя"],["role","Служение"]],
+  "list-schedule":[["day","День недели"],["what","Событие"],["time","Время"]],
+  "list-postulates":[["title","Заголовок"],["text","Текст"],["ref","Ссылка на Писание"]]
+};
+function renderList(k,type){
+  var box=document.querySelector('[data-list="'+k+'"]');if(!box)return;
+  var arr=get(state,k)||[];var cols=LIST_COLS[type];
+  box.innerHTML=arr.map(function(row,i){
+    return '<div class="list-row">'+cols.map(function(c){
+      var val=row[c[0]]||"";
+      return c[0]==="text"||c[0]==="note"&&type==="list-events"
+        ? '<textarea data-i="'+i+'" data-c="'+c[0]+'" placeholder="'+c[1]+'">'+esc(val)+'</textarea>'
+        : '<input type="text" data-i="'+i+'" data-c="'+c[0]+'" placeholder="'+c[1]+'" value="'+escAttr(val)+'">';
+    }).join("")+'<button class="rm" data-rm="'+i+'" title="Удалить строку">✕</button></div>';
+  }).join("");
+  box.querySelectorAll("input,textarea").forEach(function(inp){
+    inp.addEventListener("input",function(){
+      var a=get(state,k);a[+inp.getAttribute("data-i")][inp.getAttribute("data-c")]=inp.value;markDirty();
+    });
+  });
+  box.querySelectorAll("[data-rm]").forEach(function(b){
+    b.addEventListener("click",function(){get(state,k).splice(+b.getAttribute("data-rm"),1);markDirty();renderList(k,type);});
+  });
+}
+function bindField(f){
+  if(f.t==="text"||f.t==="area"){
+    var el=document.querySelector('[data-k="'+f.k+'"]');
+    el.addEventListener("input",function(){set(state,f.k,el.value);markDirty();});
+  }else if(f.t==="dt"){
+    var el=document.querySelector('[data-k="'+f.k+'"]');
+    el.addEventListener("change",function(){if(el.value){set(state,f.k,el.value+":00+03:00");markDirty();}});
+  }else if(f.t.indexOf("list-")===0){
+    renderList(f.k,f.t);
+    document.querySelector('[data-add="'+f.k+'"]').addEventListener("click",function(){
+      var a=get(state,f.k)||[];var o={};LIST_COLS[f.t].forEach(function(c){o[c[0]]="";});a.push(o);set(state,f.k,a);markDirty();renderList(f.k,f.t);
+    });
+  }
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function escAttr(s){return esc(s).replace(/"/g,"&quot;");}
+function toLocal(iso){if(!iso)return"";var m=String(iso).match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/);return m?m[1]+"T"+m[2]:"";}
+
+/* ---------- publication tab ---------- */
+function pubHtml(){
+  return '<div class="note"><b>Как опубликовать изменения для всех</b><ol>'+
+  '<li>Нажмите <b>«⬇ Скачать content.js»</b> вверху — файл с вашим контентом сохранится на компьютер.</li>'+
+  '<li>Откройте репозиторий <code>github.com/Sakar407/advent-2026</code> → файл <code>content.js</code> → значок карандаша «Edit».</li>'+
+  '<li>Замените всё содержимое файла содержимым скачанного файла (проще: удалите старый файл и загрузите новый через «Add file → Upload files»).</li>'+
+  '<li>Нажмите <b>Commit changes</b>. GitHub Pages обновит сайт за 1–2 минуты.</li></ol></div>'+
+  '<div class="note"><b>Замена фотографий.</b> Загрузите реальные фото прихода в папку <code>images/</code> репозитория (Upload files), затем во вкладке «Изображения» укажите пути вида <code>images/moye-foto.jpg</code> и опубликуйте content.js. Так художественные иллюстрации можно заменить настоящими снимками богослужений.</div>'+
+  '<div class="note"><b>Резервные копии.</b> «Экспорт JSON» сохраняет контент в компактный файл; «Импорт JSON» восстанавливает его. Храните копии перед большими правками.</div>'+
+  '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px">'+
+  '<button class="btn btn-dim" id="btn-json">Экспорт JSON</button>'+
+  '<label class="btn btn-dim" style="cursor:pointer">Импорт JSON<input type="file" id="file-json" accept=".json,application/json" style="display:none"></label>'+
+  '<button class="btn btn-danger" id="btn-reset">Сбросить черновик к опубликованной версии</button></div>'+
+  '<div class="field"><label>Сменить пароль редактора</label><input type="password" id="new-pass" placeholder="Новый пароль (минимум 6 символов)"><div class="hint">Пароль хранится в этом браузере. Это защита от случайного доступа, не от взлома: сайт статический, секретов на нём нет.</div></div>'+
+  '<button class="btn btn-dim" id="btn-pass">Сохранить новый пароль</button>';
+}
+function bindPub(){
+  $("btn-json").addEventListener("click",function(){download("advent-content.json",JSON.stringify(state,null,2),"application/json");toast("JSON сохранён");});
+  $("file-json").addEventListener("change",function(e){
+    var f=e.target.files[0];if(!f)return;
+    var r=new FileReader();r.onload=function(){try{state=deepMerge(clone(defaults),JSON.parse(r.result));markDirty();renderTab(curTab);toast("JSON импортирован — не забудьте сохранить черновик");}catch(err){toast("Ошибка: неверный JSON");}};r.readAsText(f);
+  });
+  $("btn-reset").addEventListener("click",function(){
+    if(confirm("Удалить черновик этого браузера и вернуться к опубликованной версии?")){localStorage.removeItem(LS_KEY);state=clone(defaults);dirty=false;$("dirty").style.display="none";renderTab(curTab);refreshPv();toast("Черновик сброшен");}
+  });
+  $("btn-pass").addEventListener("click",function(){
+    var v=$("new-pass").value;
+    if(v.length<6){toast("Пароль слишком короткий");return;}
+    localStorage.setItem(PASS_KEY,v);pass=v;$("new-pass").value="";toast("Пароль обновлён в этом браузере");
+  });
+}
+
+/* ---------- actions ---------- */
+function download(name,text,mime){
+  var b=new Blob([text],{type:mime||"text/plain;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+function refreshPv(){var pv=$("pv");pv.src="index.html?t="+Date.now();}
+$("btn-preview").addEventListener("click",refreshPv);
+$("btn-save").addEventListener("click",function(){
+  localStorage.setItem(LS_KEY,JSON.stringify(state));dirty=false;$("dirty").style.display="none";refreshPv();toast("Черновик сохранён · предпросмотр обновлён");
+});
+$("btn-export").addEventListener("click",function(){
+  var header="/* КОНТЕНТ ЛЕНДИНГА «Свет Адвента · Сегежа». Сгенерировано панелью редактора "+new Date().toLocaleString("ru-RU")+" */\n";
+  var js=header+"window.ADVENT_CONTENT = "+JSON.stringify(state,null,2)+";\n\nwindow.ADVENT_SCHEMA = "+JSON.stringify(schema,null,2)+";\n";
+  download("content.js",js,"text/javascript;charset=utf-8");
+  localStorage.setItem(LS_KEY,JSON.stringify(state));dirty=false;$("dirty").style.display="none";
+  toast("content.js скачан — загрузите его в репозиторий GitHub");
+});
+})();
+</script>
+</body>
+</html>
