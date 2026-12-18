@@ -15,32 +15,60 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Event",
-  "name": "Зажжение четвёртой свечи Адвента — свечи любви",
-  "startDate": "2026-12-20T11:00:00+03:00",
-  "eventStatus": "https://schema.org/EventScheduled",
-  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-  "location": {
-    "@type": "Place",
-    "name": "Евангелическо-лютеранский приход г. Сегежа",
-    "address": "Республика Карелия, г. Сегежа, ул. Антикайнена, д. 21, помещение 65 (вход с торца)"
-  },
-  "organizer": {
-    "@type": "Organization",
-    "name": "Местная религиозная организация «Евангелическо-лютеранский приход г. Сегежа»",
-    "legalName": "Местная религиозная организация «Евангелическо-лютеранский приход г. Сегежа»",
-    "url": "https://vk.com/club161379726",
-    "parentOrganization": {
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Зажжение четвёртой свечи Адвента — свечи любви",
+    "startDate": "2026-12-20T11:00:00+03:00",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+      "@type": "Place",
+      "name": "Евангелическо-лютеранский приход г. Сегежа",
+      "address": "Республика Карелия, г. Сегежа, ул. Антикайнена, д. 21, помещение 65 (вход с торца)"
+    },
+    "organizer": {
       "@type": "Organization",
-      "name": "Централизованная религиозная организация «Евангелическо-лютеранская Церковь Ингрии на территории России»",
-      "url": "https://elci.ru/"
-    }
+      "name": "Местная религиозная организация «Евангелическо-лютеранский приход г. Сегежа»",
+      "legalName": "Местная религиозная организация «Евангелическо-лютеранский приход г. Сегежа»",
+      "url": "https://vk.com/club161379726",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Централизованная религиозная организация «Евангелическо-лютеранская Церковь Ингрии на территории России»",
+        "url": "https://elci.ru/"
+      }
+    },
+    "isAccessibleForFree": true,
+    "inLanguage": "ru"
   },
-  "isAccessibleForFree": true,
-  "inLanguage": "ru"
-}
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Рождественское богослужение",
+    "startDate": "2026-12-27T11:00:00+03:00",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+      "@type": "Place",
+      "name": "Евангелическо-лютеранский приход г. Сегежа",
+      "address": "Республика Карелия, г. Сегежа, ул. Антикайнена, д. 21, помещение 65 (вход с торца)"
+    },
+    "organizer": {
+      "@type": "Organization",
+      "name": "Местная религиозная организация «Евангелическо-лютеранский приход г. Сегежа»",
+      "legalName": "Местная религиозная организация «Евангелическо-лютеранский приход г. Сегежа»",
+      "url": "https://vk.com/club161379726",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Централизованная религиозная организация «Евангелическо-лютеранская Церковь Ингрии на территории России»",
+        "url": "https://elci.ru/"
+      }
+    },
+    "isAccessibleForFree": true,
+    "inLanguage": "ru"
+  }
+]
 </script>
 <style>
 :root{
@@ -404,13 +432,13 @@ footer a:hover{text-decoration:underline}
       <div class="rv">
         <div class="kicker" data-c="christmas.kicker">25 декабря · Рождество Христово</div>
         <h2 data-c="christmas.title">Свет, который не гаснет</h2>
-        <p class="lead" data-c="christmas.lead">Адвент заканчивается — Рождество начинается. В Вифлееме родился Спаситель, и ангелы возвестили великую радость всем людям. Эта радость — для вас.</p>
+        <p class="lead" data-c="christmas.lead">Адвент заканчивается — Рождество начинается. В Вифлееме родился Спаситель, и ангелы возвестили великую радость всем людям. Эта радость — для вас. Праздничное рождественское богослужение в Сегеже — в воскресенье 27 декабря в 11:00.</p>
         <div class="verse" style="margin:2rem 0 0;text-align:left">
           <blockquote style="color:var(--ink);font-size:1.25rem" data-c="christmas.verse">«Не бойтесь; я возвещаю вам великую радость, которая будет всем людям: ибо ныне родился вам в городе Давидовом Спаситель, Который есть Христос Господь»</blockquote>
           <cite data-c="christmas.verseRef">Евангелие от Луки 2:10–11</cite>
         </div>
         <div class="count light-count" id="xmas-count" style="margin-top:2.2rem">
-          <div class="count-label">До Рождества Христова</div>
+          <div class="count-label" id="xmas-count-label">До Рождества Христова</div>
           <div class="count-grid" id="xmas-count-grid">
             <div class="count-cell"><div class="count-num" data-u="d">—</div><div class="count-unit" data-l="d">дней</div></div>
             <div class="count-cell"><div class="count-num" data-u="h">—</div><div class="count-unit" data-l="h">часов</div></div>
@@ -426,9 +454,8 @@ footer a:hover{text-decoration:underline}
         </figure>
         <div class="events" id="events-list">
           <div class="event main"><div class="event-date"><div class="d">20</div><div class="m">дек · вс</div></div><div><b>Зажжение четвёртой свечи Адвента</b><span><span class="t">11:00</span> · воскресное богослужение, вход свободный</span></div></div>
-          <div class="event"><div class="event-date"><div class="d">24</div><div class="m">дек · чт</div></div><div><b>Сочельник Рождества</b><span>время богослужения уточняется — следите за анонсами</span></div></div>
-          <div class="event"><div class="event-date"><div class="d">25</div><div class="m">дек · пт</div></div><div><b>Рождество Христово</b><span>праздничное богослужение · время уточняется: +7-921-700-11-21</span></div></div>
-          <div class="event"><div class="event-date"><div class="d">27</div><div class="m">дек · вс</div></div><div><b>Воскресенье Рождества</b><span><span class="t">11:00</span> · воскресное богослужение</span></div></div>
+          <div class="event"><div class="event-date"><div class="d">25</div><div class="m">дек · пт</div></div><div><b>Рождество Христово</b><span>День праздника · Христос родился!</span></div></div>
+          <div class="event main"><div class="event-date"><div class="d">27</div><div class="m">дек · вс</div></div><div><b>Рождественское богослужение</b><span><span class="t">11:00</span> · праздничная служба в честь Рождества Христова, вход свободный</span></div></div>
         </div>
       </div>
     </div>
@@ -570,7 +597,7 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").repl
 var ev=get("christmas.events");
 if(Array.isArray(ev)&&ev.length){
   document.getElementById("events-list").innerHTML=ev.map(function(e,i){
-    return '<div class="event'+(i===0?" main":"")+'"><div class="event-date"><div class="d">'+esc(e.day)+'</div><div class="m">'+esc(e.month)+'</div></div><div><b>'+esc(e.title)+'</b><span>'+(e.time?'<span class="t">'+esc(e.time)+'</span> · ':'')+esc(e.note)+'</span></div></div>';
+    return '<div class="event'+((e.main||i===0)?" main":"")+'"><div class="event-date"><div class="d">'+esc(e.day)+'</div><div class="m">'+esc(e.month)+'</div></div><div><b>'+esc(e.title)+'</b><span>'+(e.time?'<span class="t">'+esc(e.time)+'</span> · ':'')+esc(e.note)+'</span></div></div>';
   }).join("");
 }
 var pp=get("parish.people");
@@ -588,8 +615,8 @@ if(Array.isArray(po)&&po.length){
 }
 
 /* ---------- dates & countdowns ---------- */
-var D={candle:get("dates.candle")||"2026-12-20T11:00:00+03:00",christmas:get("dates.christmas")||"2026-12-25T00:00:00+03:00"};
-var T={candle:new Date(D.candle).getTime(),christmas:new Date(D.christmas).getTime()};
+var D={candle:get("dates.candle")||"2026-12-20T11:00:00+03:00",christmas:get("dates.christmas")||"2026-12-25T00:00:00+03:00",service:get("dates.service")||"2026-12-27T11:00:00+03:00"};
+var T={candle:new Date(D.candle).getTime(),christmas:new Date(D.christmas).getTime(),service:new Date(D.service).getTime()};
 function plural(n,f){var a=Math.abs(n)%100,b=a%10;if(a>10&&a<20)return f[2];if(b>1&&b<5)return f[1];if(b===1)return f[0];return f[2];}
 var UNITS={d:["день","дня","дней"],h:["час","часа","часов"],m:["минута","минуты","минут"],s:["секунда","секунды","секунд"]};
 function fillCount(grid,diff){
@@ -606,7 +633,9 @@ var heroGrid=document.getElementById("hero-count-grid"),
     wax4=document.getElementById("wax4"),
     c4num=document.getElementById("candle4num"),
     c4date=document.getElementById("candle4date"),
-    lstatus=document.getElementById("lighting-status");
+    lstatus=document.getElementById("lighting-status"),
+    xmasLabel=document.getElementById("xmas-count-label");
+function light4(){wax4.classList.remove("unlit");c4num.textContent="IV · зажжена";c4date.textContent="Зажжена 20 декабря";}
 function tick(){
   var now=Date.now();
   if(now<T.candle){
@@ -615,19 +644,24 @@ function tick(){
   }else if(now<T.christmas){
     heroLabel.textContent=get("timers.afterCandle")||"Четвёртая свеча зажжена · до Рождества";
     fillCount(heroGrid,T.christmas-now);
-    wax4.classList.remove("unlit");
-    c4num.textContent="IV · зажжена";
-    c4date.textContent="Зажжена 20 декабря";
-    lstatus.textContent="Свеча любви зажжена · фотографии — в группе ВК";
+    light4();
+    lstatus.textContent="Свеча любви зажжена · праздничная служба — 27 декабря, 11:00";
+  }else if(now<T.service){
+    heroLabel.textContent=get("timers.afterChristmas")||"Христос родился! · до праздничного богослужения";
+    fillCount(heroGrid,T.service-now);
+    light4();
+    lstatus.textContent="Рождественское богослужение — 27 декабря, 11:00 · вход свободный";
   }else{
     heroCount.innerHTML='<div class="count-done">'+esc(get("timers.christmasGreeting")||"С Рождеством Христовым! Слава в вышних Богу!")+'</div>';
-    wax4.classList.remove("unlit");
-    c4num.textContent="IV · зажжена";c4date.textContent="Зажжена 20 декабря";
+    light4();
     lstatus.textContent="С Рождеством Христовым!";
     if(xmasCount)xmasCount.innerHTML='<div class="count-done" style="color:var(--gold-deep)">Христос родился! Славим Его!</div>';
     return;
   }
-  if(xmasGrid&&now<T.christmas)fillCount(xmasGrid,T.christmas-now);
+  if(xmasGrid){
+    if(now<T.christmas){if(xmasLabel)xmasLabel.textContent="До Рождества Христова";fillCount(xmasGrid,T.christmas-now);}
+    else{if(xmasLabel)xmasLabel.textContent=get("timers.beforeService")||"До рождественского богослужения · 27 декабря, 11:00";fillCount(xmasGrid,T.service-now);}
+  }
 }
 tick();setInterval(tick,1000);
 
